@@ -1,29 +1,17 @@
-# Welcome to your Lovable project
+# OS Automation website
 
-This project was built with [Lovable](https://lovable.dev).
+Bilingual (EN / PT-BR via `?lang=pt`) institutional site built with TanStack Start, TypeScript, Tailwind CSS v4 and Framer Motion.
 
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- Content: `src/content/en.ts`, `src/content/pt.ts`, `src/content/solutions.ts`
+- Contact: validated server function forwards to `CONTACT_WEBHOOK_URL` (n8n-ready, optional bearer `CONTACT_WEBHOOK_TOKEN`)
+- Scheduler, WhatsApp and analytics: see `.env.example`; analytics load only after cookie consent.
 
 ## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+Publish from Lovable.
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Replace before publishing
+Final logo, founder note, real case studies and demo videos, scheduler link, WhatsApp number, analytics IDs, legal entity details and reviewed legal texts.

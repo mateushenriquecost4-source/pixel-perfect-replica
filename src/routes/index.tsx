@@ -1,23 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import { createFileRoute } from '@tanstack/react-router';
+import { HomePage } from '@/components/site/home';
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [{ title: 'OS Automation — The work behind your business, handled' }, { name: 'description', content: 'AI agents and workflows that take care of repetitive work, so your team can focus on what only people can do.' }, { property: 'og:title', content: 'OS Automation — The work behind your business, handled' }, { property: 'og:description', content: 'Quiet AI systems for businesses worldwide.' }], scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', name: 'OS Automation', description: 'AI agents, workflows and an AI CRM for WhatsApp for businesses worldwide.', areaServed: 'Worldwide' }, ...['AI CRM for WhatsApp', 'Process Automation', 'AI-Powered Websites'].map(name => ({ '@type': 'Service', name, provider: { '@type': 'Organization', name: 'OS Automation' }, areaServed: 'Worldwide' }))] }) }] }),
+  component: HomePage,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
