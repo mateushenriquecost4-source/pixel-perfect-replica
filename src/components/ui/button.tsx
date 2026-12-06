@@ -9,8 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        quiet: "bg-primary text-primary-foreground hover:bg-primary/90 rounded-sm shadow-none [&_svg]:transition-transform hover:[&_svg]:translate-x-1",
-        quietInverse: "bg-inverse text-ink hover:bg-inverse/90 rounded-sm shadow-none [&_svg]:transition-transform hover:[&_svg]:translate-x-1",
+        quiet: "bg-primary text-primary-foreground hover:bg-primary/90 rounded-full shadow-none [&_svg]:transition-transform hover:[&_svg]:translate-x-1",
+        quietInverse: "bg-inverse text-primary-foreground hover:bg-inverse/90 rounded-full shadow-none [&_svg]:transition-transform hover:[&_svg]:translate-x-1",
         textual: "bg-transparent text-primary rounded-none p-0 h-auto hover:underline underline-offset-8 shadow-none [&_svg]:transition-transform hover:[&_svg]:translate-x-1",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",

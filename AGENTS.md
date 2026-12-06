@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- The homepage uses a centered brand masthead and full-width solution showcases sharing the global dark theme; why: keep the reference-inspired presentation consistent without duplicating product content.
 - Site copy lives in `src/content/*` with matching EN and PT-BR shapes; why: one place to edit both languages.
 - Language is the root `lang` search param, kept by passing `search={prev => ({ ...prev })}` on links; why: shareable URLs without duplicate routes.
 - Contact submissions go through `sendContact` to the `CONTACT_WEBHOOK_URL` secret, not a table; why: the brief requires n8n delivery.

@@ -5,6 +5,7 @@ import { Reveal } from './animations';
 import { ConversationLink } from './cta';
 import { Connector, OfferDiagram } from './diagrams';
 import { solutions, solutionSlugs } from '@/content/solutions';
+import { Button } from '@/components/ui/button';
 export function SectionHeading({ label, title, intro }: { label: string; title: string; intro?: string }) {
   return <Reveal><p className="eyebrow">{label}</p><h2 className="section-title">{title}</h2>{intro && <p className="section-intro">{intro}</p>}</Reveal>;
 }
@@ -14,7 +15,7 @@ export function ProcessSection() {
 }
 export function SolutionsSection({ numbered = true }: { numbered?: boolean }) {
   const { locale, content: c } = useLanguage();
-  return <section className="section section-soft"><span className="section-marker" aria-hidden="true"/><div className="site-width">{numbered && <SectionHeading label={c.offers.label} title={c.offers.title} intro={c.offers.intro}/>}<div className="offer-grid">{solutionSlugs.map((slug,i) => <Reveal key={slug} delay={i*.07}><Link className="offer-card" to="/solutions/$slug" params={{ slug }} search={prev => ({ ...prev })}><div className="offer-visual"><OfferDiagram index={i}/></div><h3>{solutions[locale][slug].title}</h3><p>{solutions[locale][slug].short}</p><span className="offer-link">{c.offers.explore}<ArrowRight size={16} aria-hidden="true"/></span></Link></Reveal>)}</div><div className="section-end"><span>{c.solution.price}</span><ConversationLink variant="textual" source="solutions"/></div></div></section>;
+  return <section className="section solution-showcases"><div className="site-width">{numbered && <SectionHeading label={c.offers.label} title={c.offers.title} intro={c.offers.intro}/>}<div className="showcase-list">{solutionSlugs.map((slug,i) => <Reveal className="solution-showcase" key={slug} delay={i*.07}><div className="showcase-heading"><span className="item-number">0{i+1}</span><h3>{solutions[locale][slug].title}</h3><p>{solutions[locale][slug].short}</p></div><Link className="showcase-visual" to="/solutions/$slug" params={{ slug }} search={prev => ({ ...prev })} aria-label={solutions[locale][slug].title}><div className="showcase-toolbar"><span className="showcase-brand">OS Automation.</span><span>{solutions[locale][slug].title}</span><span className="showcase-status" aria-hidden="true"/></div><div className="showcase-diagram"><OfferDiagram index={i}/></div><div className="showcase-caption">{c.turn.note}<ArrowRight size={18} aria-hidden="true"/></div></Link><div className="showcase-actions"><Button asChild variant="quiet" size="conversation"><Link to="/solutions/$slug" params={{ slug }} search={prev => ({ ...prev })}>{c.offers.explore}<ArrowRight aria-hidden="true"/></Link></Button><span>{c.solution.price}</span></div></Reveal>)}</div></div></section>;
 }
 export function TrustSection() {
   const { content: c } = useLanguage(); const icons = [LockKeyhole, Fingerprint, UserRoundCheck];
